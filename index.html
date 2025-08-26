@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blood Bank Management System</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1b4b4;
+      text-align: center;
+      padding-top: 60px;
+      overflow: hidden;
+      height: 100vh;
+      position: relative;
+    }
+
+    #splash {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      background-color: #eda3a3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    #bigDrop {
+      font-size: 100px;
+      animation: blast 1.2s forwards;
+    }
+
+    @keyframes blast {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+
+    .miniDrop {
+      position: absolute;
+      font-size: 16px;
+      animation: scatter 2s ease-out forwards;
+    }
+
+    @keyframes scatter {
+      0% { opacity: 1; transform: translate(0, 0); }
+      100% { opacity: 0; transform: translate(var(--x), var(--y)); }
+    }
+
+    #rain-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .rainDrop {
+      position: absolute;
+      font-size: 18px;
+      top: -30px;
+      opacity: 0.8;
+      animation: fallDown linear infinite;
+    }
+
+    @keyframes fallDown {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+
+    h1, .nav-buttons, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      color: #b30000;
+      margin-bottom: 30px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    button {
+      background-color: #b30000;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 250px;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    button:active {
+      background-color: #660000;
+      transform: scale(0.95);
+    }
+
+    footer {
+      margin-top: 50px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splash">
+  <div id="bigDrop">🩸</div>
+</div>
+
+<!-- Rain Drop Layer -->
+<div id="rain-wrapper"></div>
+
+<!-- Main Content -->
+<h1>Welcome to Blood Bank Management System</h1>
+
+<div class="nav-buttons">
+  <!-- Updated Link for Donor Login -->
+   <button onclick="window.location.href='/blood_bank_system/recipient/register_and_request.php'">Register & Request Blood</button>
+   <button onclick="window.location.href='/blood_bank_system/donor/register.php'">Donor Registration</button>
+  <button onclick="window.location.href='/blood_bank_system/donor/donor_login.php'">Donor Login</button>
+  <button onclick="window.location.href='/blood_bank_system/admin/login.php'">Admin Login</button>
+ <!--- <button onclick="window.location.href='/blood_bank_system/donor/register.php'">Donor Registration</button>-->
+  <!--<button onclick="window.location.href='/blood_bank_system/recipient/register_and_request.php'">Register & Request Blood</button>-->
+  <button onclick="window.location.href='about.html'">About Us</button>
+  <button onclick="window.location.href='contact.html'">Contact Us</button>
+</div>
+
+<footer>
+  <p>&copy; 2025 Blood Bank System. All rights reserved.</p>
+</footer>
+
+<script>
+  // Blast from big drop
+  setTimeout(() => {
+    const splash = document.getElementById("splash");
+    for (let i = 0; i < 50; i++) {
+      const drop = document.createElement("div");
+      drop.classList.add("miniDrop");
+      drop.textContent = "🩸";
+
+      const angle = Math.random() * 2 * Math.PI;
+      const distance = Math.random() * 200;
+      const x = Math.cos(angle) * distance + 'px';
+      const y = Math.sin(angle) * distance + 'px';
+
+      drop.style.left = '50vw';
+      drop.style.top = '50vh';
+      drop.style.setProperty('--x', x);
+      drop.style.setProperty('--y', y);
+      splash.appendChild(drop);
+    }
+  }, 1200);
+
+  // Remove splash and show main content + rain
+  setTimeout(() => {
+    document.getElementById("splash").style.display = "none";
+    document.body.style.overflow = "auto";
+    startRain();
+  }, 3500);
+
+  // Start rain effect
+  function startRain() {
+    setInterval(() => {
+      const drop = document.createElement("div");
+      drop.classList.add("rainDrop");
+      drop.textContent = "🩸";
+      drop.style.left = Math.random() * window.innerWidth + "px";
+      drop.style.animationDuration = (2 + Math.random() * 2) + "s";
+      document.getElementById("rain-wrapper").appendChild(drop);
+
+      setTimeout(() => {
+        drop.remove();
+      }, 5000);
+    }, 100);
+  }
+</script>
+
+</body>
+</html>
